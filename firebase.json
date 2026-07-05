@@ -1,0 +1,8 @@
+{
+  "firestore": [
+    {
+      "database": "ai-studio-javeriasaestheti-dd407423-1f5b-48ed-9a5e-84d145920c65",
+      "rules": "firestore.rules"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Javeria's Aesthetics",
+  "description": "Premium luxury skincare & aesthetic clinic offering high-end skin rejuvenation, hydra facials, laser treatments, and professional cosmetologist consultations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

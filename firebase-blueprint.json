@@ -1,0 +1,130 @@
+{
+  "entities": {
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Represents a clinic appointment booking.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "date": { "type": "string" },
+        "time": { "type": "string" },
+        "serviceId": { "type": "string" },
+        "location": { "type": "string", "enum": ["Lahore", "Burewala"] },
+        "status": { "type": "string", "enum": ["Pending", "Confirmed", "Completed", "Cancelled"] },
+        "createdAt": { "type": "string" },
+        "notes": { "type": "string" }
+      },
+      "required": ["id", "name", "email", "phone", "date", "time", "serviceId", "location", "status", "createdAt"]
+    },
+    "Service": {
+      "title": "Service",
+      "description": "A beauty or skincare service offered by the clinic.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "longDescription": { "type": "string" },
+        "price": { "type": "string" },
+        "duration": { "type": "string" },
+        "image": { "type": "string" },
+        "category": { "type": "string" },
+        "order": { "type": "number" }
+      },
+      "required": ["id", "name", "description", "longDescription", "price", "duration", "image", "category", "order"]
+    },
+    "GalleryItem": {
+      "title": "GalleryItem",
+      "description": "An image in the clinic's treatment gallery.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "image": { "type": "string" },
+        "category": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "title", "description", "image", "category", "createdAt"]
+    },
+    "Testimonial": {
+      "title": "Testimonial",
+      "description": "A patient review/testimonial.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "rating": { "type": "number" },
+        "text": { "type": "string" },
+        "visible": { "type": "boolean" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "name", "role", "rating", "text", "visible", "createdAt"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "A contact form submission.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "subject": { "type": "string" },
+        "message": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "name", "email", "phone", "subject", "message", "read", "createdAt"]
+    },
+    "WebsiteConfig": {
+      "title": "WebsiteConfig",
+      "description": "Editable section configurations for the website.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "heroTitle": { "type": "string" },
+        "heroSubtitle": { "type": "string" },
+        "aboutText": { "type": "string" },
+        "aboutYears": { "type": "string" },
+        "phone": { "type": "string" },
+        "whatsapp": { "type": "string" },
+        "email": { "type": "string" },
+        "lahoreAddress": { "type": "string" },
+        "burewalaAddress": { "type": "string" },
+        "openingHours": { "type": "string" }
+      },
+      "required": ["id"]
+    }
+  },
+  "firestore": {
+    "/appointments/{appointmentId}": {
+      "schema": "Appointment",
+      "description": "Collection of booked appointments."
+    },
+    "/services/{serviceId}": {
+      "schema": "Service",
+      "description": "Skincare and aesthetics services offered."
+    },
+    "/gallery/{itemId}": {
+      "schema": "GalleryItem",
+      "description": "Before/after or treatment gallery items."
+    },
+    "/testimonials/{testimonialId}": {
+      "schema": "Testimonial",
+      "description": "Client reviews."
+    },
+    "/contact_messages/{messageId}": {
+      "schema": "ContactMessage",
+      "description": "Submissions from the contact form."
+    },
+    "/website_config/{configId}": {
+      "schema": "WebsiteConfig",
+      "description": "Dynamic web content configurations."
+    }
+  }
+}
